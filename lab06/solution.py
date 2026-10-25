@@ -16,4 +16,21 @@ def count_by_extension(paths: list[str]) -> dict[str, int]:
         
     return r
 
+def deepest_path(paths: list[str]) -> str:
+
+    test = []
+    count = [[i,i.count('/')] for i in paths if i.count('/')> 0]
+    if len(count) != 0:
+        max_count = max(count, key=lambda x : x[1])
+    
+        return max_count[0]
+    else:
+        return ''
+
+
+#def human_size(n_bytes: int) -> str:
+
+    
+
 print(count_by_extension(paths))
+print(deepest_path(paths))
