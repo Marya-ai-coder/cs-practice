@@ -28,9 +28,19 @@ def deepest_path(paths: list[str]) -> str:
         return ''
 
 
-#def human_size(n_bytes: int) -> str:
+def human_size(n_bytes: int) -> str:
 
-    
+#n_bytes = 5 * 1024 * 1024
 
-print(count_by_extension(paths))
-print(deepest_path(paths))
+    ed = ['Б','КБ','МБ','ГБ','ГБ']
+
+    i = 0
+
+    while n_bytes - 1024 > 0:
+        i += 1
+        n_bytes = n_bytes / 1024
+
+    return f"{n_bytes} {ed[i]}"
+
+
+
