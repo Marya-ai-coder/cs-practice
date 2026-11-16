@@ -35,6 +35,7 @@ print(temperatures[0:2])
 print(temperatures[:,1:3])
 
 matrix = np.arange(1, 26).reshape(5, 5)
+
 print(matrix[0:3])
 print(matrix[0:3].shape)
 print(matrix[3:])
@@ -67,6 +68,7 @@ print(changed_matrix)
 numbers = np.arange(12)
 table = numbers.reshape(3,4)
 transposed = table.T
+
 print(numbers)
 print(table)
 print(transposed)
