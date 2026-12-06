@@ -1,3 +1,5 @@
+import json
+
 def csv_to_records(text: str) -> list[dict]:
     if not text or not text.strip():
         return []
@@ -81,3 +83,7 @@ def merge_by_key(rows: list[dict], extra: dict, key: str = "id") -> list[dict]:
                     merged[k] = v
         result.append(merged)
     return result
+
+
+def records_to_json(records: list[dict]) -> str:
+    return json.dumps(records, ensure_ascii=False, sort_keys=True, indent=2)
