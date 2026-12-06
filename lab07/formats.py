@@ -68,3 +68,16 @@ def _convert(value: str):
     except ValueError:
         pass
     return value
+
+
+def merge_by_key(rows: list[dict], extra: dict, key: str = "id") -> list[dict]:
+    result = []
+    for row in rows:
+        merged = dict(row)
+        lookup = row.get(key)
+        if lookup in extra:
+            for k, v in extra[lookup].items():
+                if k not in row:
+                    merged[k] = v
+        result.append(merged)
+    return result
