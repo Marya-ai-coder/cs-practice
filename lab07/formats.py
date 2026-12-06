@@ -19,3 +19,52 @@ def csv_to_records(text: str) -> list[dict]:
         records.append(record)
 
     return records
+
+
+def parse_settings(lines: list[str]) -> dict:
+    result = {}
+    current_list_key = None
+
+    for raw in lines:
+        line = raw.split("#", 1)[0].rstrip()
+        if not line.strip():
+            continue
+
+        stripped = line.strip()
+
+        if stripped.startswith("- "):
+            if current_list_key is not None:
+                result[current_list_key].append(_convert(stripped[2:].strip()))
+            continue
+
+        if ":" not in stripped:
+            continue
+
+        key, _, value = stripped.partition(":")
+        key = key.strip()
+        value = value.strip()
+
+        if value == "":
+            result[key] = []
+            current_list_key = key
+        else:
+            result[key] = _convert(value)
+            current_list_key = None
+
+    return result
+
+
+def _convert(value: str):
+    if value == "true" or value == "yes":
+        return True
+    if value == "false" or value == "no":
+        return False
+    try:
+        return int(value)
+    except ValueError:
+        pass
+    try:
+        return float(value)
+    except ValueError:
+        pass
+    return value
