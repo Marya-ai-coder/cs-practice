@@ -57,9 +57,9 @@ def parse_settings(lines: list[str]) -> dict:
 
 
 def _convert(value: str):
-    if value == "true" or value == "yes":
+    if value in ("true", "yes"):
         return True
-    if value == "false" or value == "no":
+    if value in ("false", "no"):
         return False
     try:
         return int(value)
