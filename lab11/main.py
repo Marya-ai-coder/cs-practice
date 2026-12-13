@@ -78,4 +78,32 @@ ax.set_xlabel('Подготовка, часы')
 ax.set_ylabel('Баллы')
 
 fig.savefig('charts/04_study_score.png')
+
+
+
+
+fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+
+axes[0].plot(days, visitors, marker="o")
+
+axes[0].set_title("Посещения библиотеки за неделю")
+axes[0].set_xlabel('День недели')
+axes[0].set_ylabel('Посетители, чел')
+
+axes[0].grid(True)
+
+axes[1].bar(courses, students)
+
+axes[1].bar_label(bars, padding=1)
+
+axes[1].set_ylim(0, 40)
+
+axes[1].set_title('Запись на факультативы')
+axes[1].set_xlabel('Факультатив')
+axes[1].set_ylabel('Студенты, чел')
+
+fig.suptitle('Данные студенческого кампуса')
+
+fig.savefig('charts/05_two_panels.png')
+
 plt.show()
