@@ -1,6 +1,6 @@
 from pathlib import Path
 
-def load_data(path=Path(__file__).parent.parent /'data'/ 'short.csv'):
+def load_data(path=Path(__file__).parent.parent /'data'/ 'bakery.csv'):
     
     rows = []
     
@@ -51,7 +51,8 @@ def load_data(path=Path(__file__).parent.parent /'data'/ 'short.csv'):
 
     return rows, head
 
-
+if __name__ == "__main__":
+    load_data()
 #path=Path(__file__).parent.parent / 'short.csv'
 
 #rows, head = load_data()

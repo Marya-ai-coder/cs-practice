@@ -1,7 +1,96 @@
 from load_data import load_data
-
-rows = load_data()[0]
-
-print('Строк прочитано: ',len(rows))
+from pathlib import Path
 
 
+def Count_rows(rows):
+    return len(rows)
+
+
+def Name_sum(rows, name='Profit'):
+
+    total = 0
+    
+    for row in rows:
+        total += row[name]
+    return total
+
+
+def Group_sum(rows, name_column, value_column='Profit'):
+
+    result = {}
+
+    for row in rows:
+        key = row[name_column]
+        value = row[value_column]
+
+        if key in result:
+            result[key] = result[key] + value
+        else:
+            result[key] = value
+    return result
+
+
+def Best_key(group_summa):
+    
+    best = max(group_summa, key=group_summa.get)
+    
+    return best
+
+
+def filtr_by_key(rows, name_column, key):
+
+    filtr = []
+
+    for row in rows:
+        if row[name_column] == key:
+            filtr.append(row)
+
+    return filtr
+
+
+def Profit_on_one(rows, column1='Profit', column2='Quantity'):
+    s = 0
+    k = 0
+    for row in rows:
+        if row[column2] != 0:
+            s = s + ( row[column1] / row[column2])
+            k += 1
+    on_one = s / k
+    return round(on_one,2)
+
+path = Path(__file__).parent.parent /'results' / 'answers.txt'
+    
+rows, head = load_data()
+
+by_month = Group_sum(rows, 'Month', 'Profit')
+best_month = Best_key(by_month)
+month_rows = filtr_by_key(rows, 'Month', best_month)
+
+by_category = Group_sum(month_rows, 'Category', 'Profit')
+best_category = Best_key(by_category)
+
+with open(path, 'w', encoding='utf-8') as f:
+
+    print('Строк прочитано: ',Count_rows(rows),file=f)
+    print(file=f)
+    print('Сумма: ','%6.2f' %Name_sum(rows),file=f)
+    print(file=f)
+    print(file=f)
+    print('Лучший месяц: ', best_month,file=f)
+    print('Прибыль за этот месяц: ', round(by_month[best_month],2),file=f)
+    print('Лучшая категория: ', best_category,file=f)
+    print('Прибыль по этой категории в лучшем месяце: ', round(by_category[best_category],2),file=f)
+    print(file=f)
+    for month, profit in by_month.items():
+        print('Месяц ',month, ' : ', round(profit,2),file=f)
+    print(file=f)
+    print('Сравнение 2х месяцов по прибыли',file=f)
+
+    sorted_months = sorted(by_month, key=by_month.get, reverse=True)
+    second_month = sorted_months[1]
+
+    print('Лучший месяц: ',best_month,'. Прибыль в этом месяце: ', round(by_month[best_month],2),file=f)
+    print('Второй лучший месяц: ',second_month,'. Прибыль в этом месяце: ', round(by_month[second_month],2),file=f)
+    print('Разница :', round(by_month[best_month] - by_month[second_month], 2),file=f)
+    print(file=f)
+    print('Средняя прибыль на единицу товара: ',Profit_on_one(rows),file=f)
