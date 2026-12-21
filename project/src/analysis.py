@@ -1,6 +1,8 @@
 from load_data import load_data
 from pathlib import Path
+
 import numpy as np
+import matplotlib.pyp;ot as plt
 
 
 def Count_rows(rows):
