@@ -1,5 +1,6 @@
 from load_data import load_data
 from pathlib import Path
+import numpy as np
 
 
 def Count_rows(rows):
@@ -58,6 +59,8 @@ def Profit_on_one(rows, column1='Profit', column2='Quantity'):
     on_one = s / k
     return round(on_one,2)
 
+
+
 path = Path(__file__).parent.parent /'results' / 'answers.txt'
     
 rows, head = load_data()
@@ -68,6 +71,8 @@ month_rows = filtr_by_key(rows, 'Month', best_month)
 
 by_category = Group_sum(month_rows, 'Category', 'Profit')
 best_category = Best_key(by_category)
+
+
 
 with open(path, 'w', encoding='utf-8') as f:
 
