@@ -86,10 +86,11 @@ with open(path, 'w', encoding='utf-8') as f:
     print('Лучшая категория: ', best_category,file=f)
     print('Прибыль по этой категории в лучшем месяце: ', round(by_category[best_category],2),file=f)
     print(file=f)
+    
     for month, profit in by_month.items():
         print('Месяц ',month, ' : ', round(profit,2),file=f)
     print(file=f)
-    print('Сравнение 2х месяцов по прибыли',file=f)
+    print('Сравнение 2х месяцев по прибыли',file=f)
 
     sorted_months = sorted(by_month, key=by_month.get, reverse=True)
     second_month = sorted_months[1]
@@ -99,3 +100,23 @@ with open(path, 'w', encoding='utf-8') as f:
     print('Разница :', round(by_month[best_month] - by_month[second_month], 2),file=f)
     print(file=f)
     print('Средняя прибыль на единицу товара: ',Profit_on_one(rows),file=f)
+
+
+
+
+arr_values = np.array([row['Profit'] for row in rows])
+
+mask = arr_values > arr_values.mean()
+
+count_value = arr_values[mask].size
+
+print('размер массива: ', arr_values.shape)
+print('Среднее арифметическое: ', round(arr_values.mean(),2))
+print('Максимальное значение: ', arr_values.max())
+print('Количество отобранных значений: ', count_value)
+
+
+table_two_rows = np.array([(row['Profit'], row['Quantity']) for row in rows])
+
+print('размер массива: ', table_two_rows.shape)
+print('срез: ', table_two_rows[:3,:2])

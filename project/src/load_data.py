@@ -45,7 +45,8 @@ def load_data(path=Path(__file__).parent.parent /'data'/ 'bakery.csv'):
                         except ValueError:
                             value = 0.0
                     else:
-                        value = value 
+                        value = value
+                        
                 row[name] = value
             rows.append(row)
 
@@ -53,6 +54,7 @@ def load_data(path=Path(__file__).parent.parent /'data'/ 'bakery.csv'):
 
 if __name__ == "__main__":
     load_data()
+    
 #path=Path(__file__).parent.parent / 'short.csv'
 
 #rows, head = load_data()
