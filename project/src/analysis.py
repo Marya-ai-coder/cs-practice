@@ -126,10 +126,10 @@ print('срез: ', table_two_rows[:3,:2])
 
 
 
-path_2 = Path(__file__).parent.parent /'charts' / 'monthly_profit.png'
 
 num_month = sorted(by_month)
 profit_by_month = [by_month[month] for month in num_month]
+
 
 fig, ax = plt.subplots(figsize=(12, 5))
 
@@ -142,4 +142,21 @@ ax.set_ylabel('Прибыль')
 
 ax.grid(True)
 
-fig.savefig(path_2)
+fig.savefig(Path(__file__).parent.parent /'charts' / 'monthly_profit.png')
+
+
+by_category_year = Group_sum(rows, 'Category', 'Profit')
+profit_by_category = [by_category_year[category] for category in by_category_year]
+list_of_category = list(by_category_year.keys())
+
+fig, ax = plt.subplots(figsize=(12, 5))
+ax.bar(list_of_category, profit_by_category)
+
+ax.set_title('Прибыль по категориям')
+ax.set_xlabel('Категория')
+ax.set_ylabel('Прибыль')
+
+ax.grid(True)
+ax.set_ylim(bottom=0)
+
+fig.savefig(Path(__file__).parent.parent /'charts' / 'by_category.png')
