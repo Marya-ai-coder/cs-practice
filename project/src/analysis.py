@@ -2,7 +2,7 @@ from load_data import load_data
 from pathlib import Path
 
 import numpy as np
-import matplotlib.pyp;ot as plt
+import matplotlib.pyplot as plt
 
 
 def Count_rows(rows):
@@ -122,3 +122,24 @@ table_two_rows = np.array([(row['Profit'], row['Quantity']) for row in rows])
 
 print('размер массива: ', table_two_rows.shape)
 print('срез: ', table_two_rows[:3,:2])
+
+
+
+
+path_2 = Path(__file__).parent.parent /'charts' / 'monthly_profit.png'
+
+num_month = sorted(by_month)
+profit_by_month = [by_month[month] for month in num_month]
+
+fig, ax = plt.subplots(figsize=(12, 5))
+
+ax.plot(num_month, profit_by_month, marker='o')
+ax.set_xticks(num_month) # Чтоб отображались ВСЁ по Х, а не только чётн.
+
+ax.set_title('прибыль по месяцам')
+ax.set_xlabel('Месяц')
+ax.set_ylabel('Прибыль')
+
+ax.grid(True)
+
+fig.savefig(path_2)
