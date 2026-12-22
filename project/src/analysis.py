@@ -140,8 +140,6 @@ ax.set_title('прибыль по месяцам')
 ax.set_xlabel('Месяц')
 ax.set_ylabel('Прибыль')
 
-ax.grid(True)
-
 fig.savefig(Path(__file__).parent.parent /'charts' / 'monthly_profit.png')
 
 
@@ -160,3 +158,14 @@ ax.grid(True)
 ax.set_ylim(bottom=0)
 
 fig.savefig(Path(__file__).parent.parent /'charts' / 'by_category.png')
+
+
+fig, ax = plt.subplots(figsize=(9,7))
+
+ax.hist(arr_values, bins=50)
+
+ax.set_title('Распределение прибыли')
+ax.set_xlabel('Прибыль')
+ax.set_ylabel('Количество записей')
+
+fig.savefig(Path(__file__).parent.parent / 'charts' / 'hist_profit.png')
