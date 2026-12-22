@@ -143,6 +143,8 @@ ax.set_ylabel('Прибыль')
 fig.savefig(Path(__file__).parent.parent /'charts' / 'monthly_profit.png')
 
 
+
+
 by_category_year = Group_sum(rows, 'Category', 'Profit')
 profit_by_category = [by_category_year[category] for category in by_category_year]
 list_of_category = list(by_category_year.keys())
@@ -160,6 +162,8 @@ ax.set_ylim(bottom=0)
 fig.savefig(Path(__file__).parent.parent /'charts' / 'by_category.png')
 
 
+
+
 fig, ax = plt.subplots(figsize=(9,7))
 
 ax.hist(arr_values, bins=50)
@@ -169,3 +173,20 @@ ax.set_xlabel('Прибыль')
 ax.set_ylabel('Количество записей')
 
 fig.savefig(Path(__file__).parent.parent / 'charts' / 'hist_profit.png')
+
+
+
+
+arr_quantity = np.array([row['Quantity'] for row in rows])
+
+fig, ax = plt.subplots(figsize=(9,7))
+
+ax.scatter(arr_values, arr_quantity)
+
+ax.set_title('Прибыль и количество товара')
+ax.set_xlabel('Прибыль')
+ax.set_ylabel('Количество')
+
+fig.savefig(Path(__file__).parent.parent / 'charts' / 'scatter_profit_quantity.png')
+
+
